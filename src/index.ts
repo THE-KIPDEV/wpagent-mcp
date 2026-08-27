@@ -6,6 +6,8 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { loadConfig } from './config.js';
 import { WPClient } from './wp-client.js';
 import { siteTools } from './tools/site.js';
@@ -33,6 +35,13 @@ interface ToolDef {
   handler: (args: any) => Promise<string>;
 }
 
+// Lue depuis package.json plutôt que codée en dur : la version annoncée dans
+// le protocole avait dérivé de celle publiée (1.1.1 contre 1.1.3), et un
+// client affichait la mauvaise.
+const { version: VERSION } = JSON.parse(
+  readFileSync(join(__dirname, '..', 'package.json'), 'utf8')
+) as { version: string };
+
 async function main() {
   const config = loadConfig();
   const client = new WPClient(config);
@@ -42,7 +51,7 @@ async function main() {
   // JSON Schema. `setRequestHandler` accepte ce JSON Schema tel quel et n'a pas
   // bougé d'une version à l'autre.
   const server = new Server(
-    { name: 'wpagent-mcp', version: '1.1.1' },
+    { name: 'wpagent-mcp', version: VERSION },
     { capabilities: { tools: {} } }
   );
 
