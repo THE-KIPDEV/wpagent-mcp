@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.wpagent/wpagent-mcp",
+  "description": "Manage WordPress & WooCommerce from any MCP client \u2014 58 tools over a signed REST API.",
+  "repository": {
+    "url": "https://github.com/THE-KIPDEV/wpagent-mcp",
+    "source": "github"
+  },
+  "version": "1.1.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "wpagent-mcp",
+      "version": "1.1.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WP_SITE_URL",
+          "description": "Base URL of your WordPress site, no trailing slash",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "WP_API_KEY_ID",
+          "description": "API key id shown by the WpAgent plugin",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "WP_API_SECRET",
+          "description": "API key secret, displayed once at generation",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "WP_SITE_LABEL",
+          "description": "Friendly name for the site; defaults to the hostname",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
