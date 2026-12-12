@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wpagent": {
+      "command": "npx",
+      "args": ["-y", "wpagent-mcp"],
+      "env": { "WP_SITE_URL": "${WP_SITE_URL}", "WP_API_KEY_ID": "${WP_API_KEY_ID}", "WP_API_SECRET": "${WP_API_SECRET}" }
+    }
+  }
+}
